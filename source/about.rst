@@ -1,8 +1,8 @@
-.. _about:
+:orphan:
 
-*******
+*****
 About
-*******
+*****
 
 
 `Laurent Michel <http://ash.engr.uconn.edu/~ldm/work/>`_ is Professor at the University of Connecticut.

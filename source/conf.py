@@ -26,7 +26,8 @@ import sys, os
 # Add any Sphinx extension module names here, as strings. They can be extensions
 # coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
 
-extensions = ['sphinx.ext.todo', 'sphinx.ext.imgmath', 'sphinx.ext.viewcode', 'sphinx.ext.autosectionlabel',]
+extensions = ['sphinx.ext.todo', 'sphinx.ext.imgmath', 'sphinx.ext.viewcode', 'sphinx.ext.autosectionlabel']
+autosectionlabel_prefix_document = True
 
 
 # Add any paths that contain templates here, relative to this directory.
@@ -43,7 +44,7 @@ master_doc = 'index'
 
 # General information about the project.
 project = u'MiniCP User-Guide'
-copyright = u'2023, Laurent Michel, Pierre Schaus, Pascal Van Hentenryck'
+copyright = u'2026, Laurent Michel, Pierre Schaus, Pascal Van Hentenryck'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -66,7 +67,7 @@ copyright = u'2023, Laurent Michel, Pierre Schaus, Pascal Van Hentenryck'
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
-exclude_patterns = []
+exclude_patterns = ['.DS_Store']
 
 # The reST default role (used for this markup: `text`) to use for all documents.
 #default_role = None
@@ -96,10 +97,11 @@ pygments_style = 'sphinx'
 #html_theme = 'sphinxdoc'
 #html_theme = "classic"
 
-#import sphinx_rtd_theme
-html_theme = "sphinx_rtd_theme"
-html_theme = "bizstyle"
-#html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
+html_theme = "minicp"
+html_theme_path = ["_themes"]
+
+html_title = "MiniCP — Lightweight Constraint Programming Solver"
+html_short_title = "MiniCP"
 
 
 
@@ -131,7 +133,7 @@ html_favicon = "_static/favicon.ico"
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ['_static/apidocs','../../target/site/apidocs/','_static/']
+html_static_path = ['_static']
 
 # Paths containing extra files to copy directly to root of documentation
 html_extra_path = ['CNAME']
