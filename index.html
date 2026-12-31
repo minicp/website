@@ -1,52 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="MiniCP: A lightweight, white-box Constraint Programming solver in Java with free MOOC videos, slides, and INGInious exercises." />
+  <meta name="theme-color" content="#5B52D6" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
 
-<!doctype html>
+  <title>MiniCP — Lightweight Constraint Programming Solver</title>
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <link rel="icon" href="_static/favicon.ico" />
 
-    <title>MiniCP: A lightweight Constraint Programming Solver &#8212; MiniCP User-Guide  documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/bizstyle.css" />
-    
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/bizstyle.js"></script>
-    <link rel="icon" href="_static/favicon.ico"/>
-    <link rel="author" title="About these documents" href="about.html" />
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
+  <!-- Prevent flash of incorrect color theme -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('minicp-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
 
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <!--[if lt IE 9]>
-    <script src="_static/css3-mediaqueries.js"></script>
-    <![endif]-->
-<script type="text/javascript">
-  var _gaq = _gaq || [];
-  _gaq.push(['_setAccount', 'UA-125847974-1']);
-  _gaq.push(['_trackPageview']);
-</script>
+  <!-- Modern Typography (graceful system fallback if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+  <link rel="stylesheet" type="text/css" href="_static/css/minicp.css" />
+  <link rel="author" title="About these documents" href="about.html" />
+  <link rel="index" title="Index" href="genindex.html" />
+  <link rel="search" title="Search" href="search.html" />
+</head>
+<body class="page-index">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  </head><body>
-    <div class="related" role="navigation" aria-label="related navigation">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="nav-item nav-item-0"><a href="#">MiniCP User-Guide  documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href="">MiniCP: A lightweight Constraint Programming Solver</a></li> 
-      </ul>
-    </div>  
+  <!-- Sticky Responsive Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="MiniCP Home">
+        <img class="brand-logo" src="_static/mini-cp.png" alt="MiniCP" />
+      </a>
 
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="##what-is-minicp">Overview</a>
+        <a href="##learn-minicp-and-constraint-programming">Course</a>
+        <a href="##videos">Modules</a>
+        <a href="##past-exams">Exams</a>
+        <a href="##minicp-article">Paper</a>
+        <a href="##who-uses-minicp">Community</a>
+        <a href="##about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn github-btn" href="https://github.com/minicp/minicp" target="_blank" rel="noopener noreferrer" aria-label="MiniCP on GitHub" title="GitHub Repository">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+        </a>
+
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="drawer-section">
+      <div class="drawer-label">Navigate</div>
+      <nav class="drawer-nav">
+        <a href="##what-is-minicp">What is MiniCP</a>
+        <a href="##learn-minicp-and-constraint-programming">Learn MiniCP &amp; CP</a>
+        <a href="##exercises-and-assessment">Exercises &amp; INGInious</a>
+        <a href="##videos">Video Modules (00–10)</a>
+        <a href="##past-exams">Past Exams</a>
+        <a href="##minicp-article">Research Paper &amp; BibTeX</a>
+        <a href="##javadoc-and-github-repository">Javadoc &amp; GitHub</a>
+        <a href="##getting-help-with-minicp">Getting Help</a>
+        <a href="##who-uses-minicp">Who Uses MiniCP?</a>
+        <a href="##about">Authors</a>
+      </nav>
+    </div>
+
+    <div class="drawer-section drawer-quick-links">
+      <div class="drawer-label">Quick Links</div>
+      <a class="btn btn-primary btn-block" href="https://inginious.org/course/mooc-cp" target="_blank" rel="noopener noreferrer">
+        Practice on INGInious
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+      <div class="drawer-btn-row">
+        <a class="btn btn-secondary" href="https://github.com/minicp/minicp" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-secondary" href="https://minicp.github.io/minicp/" target="_blank" rel="noopener noreferrer">Javadoc</a>
+      </div>
+    </div>
+  </aside>
+
+  
+  <!-- Modern Hero Banner -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>Open-Source Java &middot; White-Box CP Solver</span>
+        </div>
+        <h1 class="hero-title">
+          Mini<span class="hero-title-accent">CP</span>: A lightweight Constraint Programming Solver
+        </h1>
+        <p class="hero-subtitle">
+          Demystify the internals of Constraint Programming through a clean, readable Java architecture, 10 free video lecture modules, downloadable slides, and hands-on INGInious projects.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#videos">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            Explore 10 Modules
+          </a>
+          <a class="btn btn-warm" href="https://inginious.org/course/mooc-cp" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            INGInious Exercises
+          </a>
+          <a class="btn btn-outline" href="https://github.com/minicp/minicp" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-outline" href="https://minicp.github.io/minicp/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Javadoc API
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img class="hero-logo" src="_static/mini-cp.png" alt="MiniCP Origami Hummingbird Logo" />
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-value">10</span>
+              <span class="stat-label">Course Modules</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value">Java</span>
+              <span class="stat-label">Clean &amp; Tested</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value">Free</span>
+              <span class="stat-label">Videos &amp; Slides</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- Main Content & Sticky Outline -->
+  <div class="page-shell">
+    <main class="main-content" id="main-content" role="main">
+      <article class="doc-body">
+        
   <section id="minicp-a-lightweight-constraint-programming-solver">
 <h1>MiniCP: A lightweight Constraint Programming Solver<a class="headerlink" href="#minicp-a-lightweight-constraint-programming-solver" title="Permalink to this heading">¶</a></h1>
 <section id="what-is-minicp">
@@ -54,7 +188,7 @@
 <p>The success of the MiniSAT solver has largely contributed to the dissemination of (CDCL) SAT solvers.
 The MiniSAT solver has a neat and minimalist architecture that is well documented.
 We believed the CP community was missing such a solver that would permit newcomers to demystify and learn the internals of CP technology.
-Therefore we developped MiniCP, a white-box bottom-up teaching framework for CP implemented in Java.
+Therefore we developed MiniCP, a white-box bottom-up teaching framework for CP implemented in Java.
 MiniCP is voluntarily missing many features that you would find in a commercial or complete open-source solver.
 The implementation, although inspired by state-of-the-art solvers, is not focused on efficiency but rather on readability to convey the concepts as clearly as possible.
 MiniCP is small and well tested.</p>
@@ -177,19 +311,20 @@ but all the videos and programming exercises are now available freely from this 
 <h2>MiniCP Article<a class="headerlink" href="#minicp-article" title="Permalink to this heading">¶</a></h2>
 <p>The complete architecture of MiniCP is described in this <a class="reference external" href="_static/mini-cp.pdf">paper</a> (<a class="reference external" href="https://doi.org/10.1007/s12532-020-00190-7">publisher PDF</a>) (<a class="reference external" href="https://pierre-flener.github.io/courses/M4CO/slides/delta.txt">errata and delta with current source code of MiniCP</a>).
 Please cite this paper if you use MiniCP in one of your article or if you get inspiration of it.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span>@article{cite-key,
-<span class="linenos"> 2</span>        Author = {Michel, L. and Schaus, P. and Van Hentenryck, P.},
-<span class="linenos"> 3</span>        Doi = {10.1007/s12532-020-00190-7},
-<span class="linenos"> 4</span>        Id = {Michel2021},
-<span class="linenos"> 5</span>        Isbn = {1867-2957},
-<span class="linenos"> 6</span>        Journal = {Mathematical Programming Computation},
-<span class="linenos"> 7</span>        Number = {1},
-<span class="linenos"> 8</span>        Pages = {133-184},
-<span class="linenos"> 9</span>        Title = {MiniCP: a lightweight solver for constraint programming},
-<span class="linenos">10</span>        Ty = {JOUR},
-<span class="linenos">11</span>        Url = {https://doi.org/10.1007/s12532-020-00190-7},
-<span class="linenos">12</span>        Volume = {13},
-<span class="linenos">13</span>        Year = {2021}}
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>@article{Michel2021,
+  Author  = {Michel, L. and Schaus, P. and Van Hentenryck, P.},
+  Doi     = {10.1007/s12532-020-00190-7},
+  Id      = {Michel2021},
+  Isbn    = {1867-2957},
+  Journal = {Mathematical Programming Computation},
+  Number  = {1},
+  Pages   = {133-184},
+  Title   = {MiniCP: a lightweight solver for constraint programming},
+  Ty      = {JOUR},
+  Url     = {https://doi.org/10.1007/s12532-020-00190-7},
+  Volume  = {13},
+  Year    = {2021}
+}
 </pre></div>
 </div>
 </section>
@@ -215,6 +350,9 @@ Please cite this paper if you use MiniCP in one of your article or if you get in
 <li><p>ACP, <a class="reference external" href="https://school.a4cp.org/summer2019/">Summer School 2019</a>, Vienna, Austria, teacher: Pierre Schaus.</p></li>
 <li><p>ACP, <a class="reference external" href="https://school.a4cp.org/summer2025/">Summer School 2025</a>, Cotonu, Benin, teacher: Pierre Schaus.</p></li>
 </ul>
+</section>
+<section id="about">
+<h2>About<a class="headerlink" href="#about" title="Permalink to this heading">¶</a></h2>
 <p><a class="reference external" href="https://pschaus.github.io/index.html/">Pierre Schaus</a> is Professor at UCLouvain.</p>
 <p><a class="reference external" href="http://ash.engr.uconn.edu/~ldm/work/">Laurent Michel</a> is Professor at the University of Connecticut.</p>
 <p><a class="reference external" href="http://pwp.gatech.edu/pascal-van-hentenryck/">Pascal Van Hentenryck</a> is Professor at Georgia Tech.</p>
@@ -222,18 +360,15 @@ Please cite this paper if you use MiniCP in one of your article or if you get in
 </section>
 
 
-            <div class="clearer"></div>
-          </div>
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
-        <div class="sphinxsidebarwrapper">
-            <p class="logo"><a href="#">
-              <img class="logo" src="_static/mini-cp.png" alt="Logo"/>
-            </a></p>
-  <div>
-    <h3><a href="#">Table of Contents</a></h3>
-    <ul>
+      </article>
+    </main>
+
+    
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-sticky">
+        <div class="toc-heading">On this page</div>
+        <div class="toc-tree" id="toc-tree">
+          <ul>
 <li><a class="reference internal" href="#">MiniCP: A lightweight Constraint Programming Solver</a><ul>
 <li><a class="reference internal" href="#what-is-minicp">What is MiniCP</a></li>
 <li><a class="reference internal" href="#learn-minicp-and-constraint-programming">Learn MiniCP and Constraint Programming</a><ul>
@@ -259,89 +394,68 @@ Please cite this paper if you use MiniCP in one of your article or if you get in
 <li><a class="reference internal" href="#javadoc-and-github-repository">Javadoc and Github Repository</a></li>
 <li><a class="reference internal" href="#getting-help-with-minicp">Getting Help with MiniCP</a></li>
 <li><a class="reference internal" href="#who-uses-minicp">Who Uses MiniCP?</a></li>
+<li><a class="reference internal" href="#about">About</a></li>
 </ul>
 </li>
 </ul>
 
-  </div>
-  <div role="note" aria-label="source link">
-    <h3>This Page</h3>
-    <ul class="this-page-menu">
-      <li><a href="_sources/index.rst.txt"
-            rel="nofollow">Show Source</a></li>
-    </ul>
-   </div>
-<div id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</div>
-<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+        <div class="toc-cta-card">
+          <div class="toc-cta-title">Ready to code?</div>
+          <p class="toc-cta-text">Submit programming &amp; reasoning exercises with automated grading.</p>
+          <a class="toc-cta-link" href="https://inginious.org/course/mooc-cp" target="_blank" rel="noopener noreferrer">
+            Open INGInious &rarr;
+          </a>
         </div>
       </div>
-      <div class="clearer"></div>
+    </aside>
+    
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <img src="_static/mini-cp.png" alt="MiniCP" class="footer-logo" />
+        </div>
+        <p class="footer-tagline">
+          A white-box bottom-up teaching framework for Constraint Programming.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <div class="footer-col-title">Resources</div>
+        <a href="https://github.com/minicp/minicp" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://minicp.github.io/minicp/" target="_blank" rel="noopener noreferrer">Javadoc API</a>
+        <a href="https://inginious.org/course/mooc-cp" target="_blank" rel="noopener noreferrer">INGInious Exercises</a>
+        <a href="https://groups.google.com/g/mini-cp" target="_blank" rel="noopener noreferrer">Google User Group</a>
+      </div>
+
+      <div class="footer-links-col">
+        <div class="footer-col-title">Course &amp; Paper</div>
+        <a href="##videos">Video Lectures</a>
+        <a href="##past-exams">Past Exams</a>
+        <a href="_static/mini-cp.pdf" target="_blank" rel="noopener noreferrer">MiniCP Paper (PDF)</a>
+        <a href="https://doi.org/10.1007/s12532-020-00190-7" target="_blank" rel="noopener noreferrer">Publisher DOI</a>
+      </div>
     </div>
-    <div class="related" role="navigation" aria-label="related navigation">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="genindex.html" title="General Index"
-             >index</a></li>
-        <li class="nav-item nav-item-0"><a href="#">MiniCP User-Guide  documentation</a> &#187;</li>
-        <li class="nav-item nav-item-this"><a href="">MiniCP: A lightweight Constraint Programming Solver</a></li> 
-      </ul>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026, Laurent Michel, Pierre Schaus, Pascal Van Hentenryck</p>
+      <p class="footer-meta">Built with <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener noreferrer">Sphinx</a></p>
     </div>
+  </footer>
 
-    <div class="footer" role="contentinfo">
-        &#169; Copyright 2023, Laurent Michel, Pierre Schaus, Pascal Van Hentenryck.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.2.0.
-    </div>
-<div class="footer">
-    <script type="text/javascript">
-  (function() {
-    var ga = document.createElement('script');
-    ga.src = ('https:' == document.location.protocol ?
-              'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-    ga.setAttribute('async', 'true');
-    document.documentElement.firstChild.appendChild(ga);
-  })();
-</script>
-</div>
-
-<script>
-//open external links in a new window
-function external_new_window() {
-    for(var c = document.getElementsByTagName("a"), a = 0;a < c.length;a++) {
-        var b = c[a];
-        if(b.getAttribute("href") && b.hostname !== location.hostname) {
-            b.target = "_blank";
-            b.rel = "noopener";
-        }
-    }
-}
-//open PDF links in a new window
-function pdf_new_window ()
-{
-    if (!document.getElementsByTagName) return false;
-    var links = document.getElementsByTagName("a");
-    for (var eleLink=0; eleLink < links.length; eleLink ++) {
-    if ((links[eleLink].href.indexOf('.pdf') !== -1)||(links[eleLink].href.indexOf('.doc') !== -1)||(links[eleLink].href.indexOf('.docx') !== -1)) {
-        links[eleLink].onclick =
-        function() {
-            window.open(this.href);
-            return false;
-        }
-    }
-    }
-}
-pdf_new_window();
-external_new_window();
-</script>
-
-
-  </body>
+  <!-- Back to top button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+  <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+  <script src="_static/doctools.js"></script>
+  <script src="_static/sphinx_highlight.js"></script>
+  <script src="_static/js/minicp.js"></script>
+</body>
 </html>
